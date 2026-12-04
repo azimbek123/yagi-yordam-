@@ -1,0 +1,145 @@
+{
+  "common": {
+    "appName": "Yordam",
+    "loading": "Yuklanmoqda...",
+    "save": "Saqlash",
+    "cancel": "Bekor qilish",
+    "delete": "O'chirish",
+    "edit": "Tahrirlash",
+    "close": "Yopish",
+    "search": "Qidirish...",
+    "all": "Barchasi",
+    "yes": "Ha",
+    "no": "Yo'q",
+    "back": "Orqaga",
+    "submit": "Yuborish",
+    "copy": "Nusxalash",
+    "copied": "Nusxalandi!",
+    "share": "Ulashish",
+    "verified": "Tasdiqlangan",
+    "login": "Kirish",
+    "logout": "Chiqish"
+  },
+  "onboarding": {
+    "badge": "O'zbekiston Xayriya Xaritasi",
+    "title": "Har bir ehson — bir insonning umidi",
+    "subtitle": "Yordamga muhtoj yurtdoshlarimizni xarita orqali toping, tekshirilgan murojaatlarga bevosita yordam bering yoki o'z murojaatingizni joylashtiring.",
+    "feature1": "Real vaqtda O'zbekiston bo'ylab yordam xaritasi",
+    "feature2": "100% tekshirilgan murojaatlar va shaffof hisobot",
+    "feature3": "Karta raqami orqali to'g'ridan-to'g'ri ehson",
+    "selectLanguage": "Tilni tanlang",
+    "start": "Boshlash"
+  },
+  "nav": {
+    "map": "Xarita",
+    "list": "Ro'yxat",
+    "create": "Yordam so'rash",
+    "profile": "Profil",
+    "admin": "Admin"
+  },
+  "home": {
+    "searchPlaceholder": "Shahar, tuman yoki murojaat nomi...",
+    "nearMe": "Yaqinimda",
+    "mapView": "Xarita",
+    "listView": "Ro'yxat",
+    "allCategories": "Barcha toifalar",
+    "allRegions": "Barcha hududlar",
+    "allUrgency": "Barcha muhimlik",
+    "urgency": {
+      "low": "Oddiy",
+      "medium": "O'rtacha",
+      "high": "Muhim",
+      "critical": "Shoshilinch"
+    },
+    "tabs": {
+      "all": "Barchasi",
+      "seriouslyIll": "Og'ir bemorlar",
+      "financial": "Moddiy yordam",
+      "fire": "Yong'indan zarar",
+      "others": "Boshqalar"
+    },
+    "emptyTitle": "Murojaatlar topilmadi",
+    "emptyDesc": "Filtrlarni o'zgartirib ko'ring yoki barcha hududlarni tanlang."
+  },
+  "detail": {
+    "needed": "Kerakli summa",
+    "collected": "Yig'ildi",
+    "phone": "Telefon raqam",
+    "bankCard": "Bank kartasi",
+    "copyCard": "Kartani nusxalash",
+    "donateBtn": "Yordam berish / Ehson qildim",
+    "shareBtn": "Ulashish",
+    "story": "Murojaat tafsilotlari",
+    "location": "Manzil",
+    "date": "Sana",
+    "proofs": "Tasdiqlovchi hujjatlar"
+  },
+  "donate": {
+    "title": "Ehson qilish",
+    "subtitle": "Quyidagi karta raqamiga o'tkazma qiling va chekni ilova qiling. Admin tasdiqlagach, yig'ilgan summa yangilanadi.",
+    "donorName": "Ismingiz (ixtiyoriy)",
+    "amount": "Ehson summasi (so'm)",
+    "receipt": "Chek skrinshoti (ixtiyoriy)",
+    "note": "Izoh yoki tilak (ixtiyoriy)",
+    "confirmBtn": "Men ehson qildim",
+    "success": "Rahmat! Ehsonsiz qabul qilindi, admin tasdiqlashini kuting."
+  },
+  "auth": {
+    "title": "Telegram orqali kirish",
+    "subtitle": "Xavfsiz va tez kirish uchun Telegram botimizdan foydalaning",
+    "step1": "1. Telegram botimizni oching va /start tugmasini bosing",
+    "step2": "2. Telefon raqamingizni kontakt tugmasi orqali ulashing",
+    "step3": "3. Bot yuborgan havolani bosing yoki 6 xonali kodni kiriting",
+    "openBot": "Telegram Botni ochish",
+    "codeLabel": "6 xonali kirish kodi",
+    "verifyCode": "Kod bilan kirish",
+    "orWidget": "Yoki Telegram Widget orqali"
+  },
+  "profile": {
+    "title": "Mening profilim",
+    "name": "Ism",
+    "phone": "Telefon",
+    "language": "Til",
+    "theme": "Mavzu",
+    "myRequests": "Mening murojaatlarim",
+    "limitCounter": "Foydalanildi: {used}/{max}",
+    "newRequest": "Yangi murojaat",
+    "status": {
+      "pending": "Kutilmoqda",
+      "approved": "Tasdiqlangan",
+      "rejected": "Rad etilgan"
+    },
+    "rejectionReason": "Rad etish sababi"
+  },
+  "requestForm": {
+    "createTitle": "Yordam so'rovi yaratish",
+    "editTitle": "Murojaatni tahrirlash",
+    "title": "Murojaat sarlavhasi",
+    "description": "Batafsil hikoya",
+    "category": "Toifa",
+    "region": "Viloyat / Shahar",
+    "address": "To'liq manzil",
+    "pickLocation": "Xaritadan joylashuvni belgilang",
+    "phone": "Aloqa uchun telefon",
+    "bankCard": "16 xonali bank karta raqami",
+    "amountNeeded": "Kerakli summa (so'm)",
+    "urgency": "Muhimlik darajasi",
+    "photos": "Rasmlar (5 tagacha)",
+    "proofs": "Hujjatlar / Tibbiy ma'lumotnoma",
+    "submit": "Moderatsiyaga yuborish"
+  },
+  "admin": {
+    "title": "Boshqaruv paneli",
+    "overview": "Umumiy ko'rinish",
+    "requests": "Murojaatlar",
+    "map": "Xarita boshqaruvi",
+    "categories": "Toifalar",
+    "users": "Foydalanuvchilar",
+    "admins": "Adminlar",
+    "donations": "Ehsonlar",
+    "settings": "Sozlamalar",
+    "auditLogs": "Harakatlar tarixi",
+    "broadcast": "Xabar tarqatish"
+  }
+}
+

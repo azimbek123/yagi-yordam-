@@ -1,0 +1,145 @@
+{
+  "common": {
+    "appName": "Yordam",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "search": "Search...",
+    "all": "All",
+    "yes": "Yes",
+    "no": "No",
+    "back": "Back",
+    "submit": "Submit",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "share": "Share",
+    "verified": "Verified",
+    "login": "Login",
+    "logout": "Logout"
+  },
+  "onboarding": {
+    "badge": "Uzbekistan Charity Map",
+    "title": "Every donation brings hope",
+    "subtitle": "Discover people in need across Uzbekistan on an interactive map, donate directly to verified causes, or submit your own help request.",
+    "feature1": "Interactive charity map across all regions of Uzbekistan",
+    "feature2": "100% admin-verified requests & transparent progress",
+    "feature3": "Direct card-to-card donations with zero fees",
+    "selectLanguage": "Choose your language",
+    "start": "Get Started"
+  },
+  "nav": {
+    "map": "Map",
+    "list": "List",
+    "create": "Request Help",
+    "profile": "Profile",
+    "admin": "Admin"
+  },
+  "home": {
+    "searchPlaceholder": "Search city, district, or cause...",
+    "nearMe": "Near me",
+    "mapView": "Map",
+    "listView": "List",
+    "allCategories": "All categories",
+    "allRegions": "All regions",
+    "allUrgency": "Any urgency",
+    "urgency": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "tabs": {
+      "all": "All",
+      "seriouslyIll": "Seriously ill",
+      "financial": "Financial aid",
+      "fire": "Fire victims",
+      "others": "Others"
+    },
+    "emptyTitle": "No requests found",
+    "emptyDesc": "Try adjusting your filters or selecting all regions."
+  },
+  "detail": {
+    "needed": "Goal",
+    "collected": "Raised",
+    "phone": "Phone number",
+    "bankCard": "Bank card",
+    "copyCard": "Copy card",
+    "donateBtn": "Donate / I donated",
+    "shareBtn": "Share",
+    "story": "Story & Details",
+    "location": "Location",
+    "date": "Date",
+    "proofs": "Verification Documents"
+  },
+  "donate": {
+    "title": "Report a Donation",
+    "subtitle": "Transfer to the bank card below and optionally upload your receipt. Once an admin confirms, the progress bar updates.",
+    "donorName": "Your name (optional)",
+    "amount": "Amount donated (UZS)",
+    "receipt": "Receipt screenshot (optional)",
+    "note": "Note or message (optional)",
+    "confirmBtn": "I donated",
+    "success": "Thank you! Your donation is pending admin confirmation."
+  },
+  "auth": {
+    "title": "Login with Telegram",
+    "subtitle": "Use our Telegram bot for fast, passwordless authentication",
+    "step1": "1. Open our Telegram bot and tap /start",
+    "step2": "2. Share your phone number using the contact button",
+    "step3": "3. Tap the one-time login link or enter the 6-digit code below",
+    "openBot": "Open Telegram Bot",
+    "codeLabel": "6-digit login code",
+    "verifyCode": "Login with code",
+    "orWidget": "Or use Telegram Login Widget"
+  },
+  "profile": {
+    "title": "My Profile",
+    "name": "Name",
+    "phone": "Phone",
+    "language": "Language",
+    "theme": "Theme",
+    "myRequests": "My Help Requests",
+    "limitCounter": "Used: {used}/{max}",
+    "newRequest": "New Request",
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "rejectionReason": "Rejection reason"
+  },
+  "requestForm": {
+    "createTitle": "Create Help Request",
+    "editTitle": "Edit Help Request",
+    "title": "Request title",
+    "description": "Detailed story",
+    "category": "Category",
+    "region": "Region / City",
+    "address": "Full address",
+    "pickLocation": "Pick location on map",
+    "phone": "Contact phone",
+    "bankCard": "16-digit bank card number",
+    "amountNeeded": "Amount needed (UZS)",
+    "urgency": "Urgency level",
+    "photos": "Photos (up to 5)",
+    "proofs": "Proof documents / Medical certificates",
+    "submit": "Submit for Review"
+  },
+  "admin": {
+    "title": "Admin Dashboard",
+    "overview": "Overview",
+    "requests": "Requests",
+    "map": "Map Management",
+    "categories": "Categories",
+    "users": "Users",
+    "admins": "Admins",
+    "donations": "Donations",
+    "settings": "Settings",
+    "auditLogs": "Audit Log",
+    "broadcast": "Broadcast"
+  }
+}
+
