@@ -21,7 +21,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const widgetContainerRef = useRef<HTMLDivElement>(null);
 
-  const botUsername = process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME || 'yordam_uz_bot';
+  const botUsername = process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME || 'yagi_yordam_bot';
 
   // Load Telegram Login Widget dynamically if botUsername is set
   useEffect(() => {
