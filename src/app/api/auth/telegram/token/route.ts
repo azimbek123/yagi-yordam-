@@ -81,8 +81,10 @@ export async function POST(req: NextRequest) {
 
     await setSessionCookie(profile);
     return NextResponse.json({ user: profile });
-  } catch {
-    return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
+  } catch (err) {
+    console.error('Code login error:', err);
+    const message = err instanceof Error ? err.message : 'Server error';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
 
