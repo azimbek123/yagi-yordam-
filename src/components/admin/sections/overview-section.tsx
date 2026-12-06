@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
   FileText,
   Clock,
@@ -36,6 +36,7 @@ interface OverviewData {
 
 export function OverviewSection({ onNavigate }: { onNavigate: (tab: string) => void }) {
   const locale = useLocale() as Language;
+  const t = useTranslations('admin');
   const [data, setData] = useState<OverviewData | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -88,37 +89,37 @@ export function OverviewSection({ onNavigate }: { onNavigate: (tab: string) => v
 
   const statCards = [
     {
-      label: 'Total Requests',
+      label: t('totalRequests'),
       value: stats.totalRequests,
       icon: FileText,
       gradient: 'from-indigo-500 to-violet-600',
     },
     {
-      label: 'Pending Review',
+      label: t('pendingReview'),
       value: stats.pendingRequests,
       icon: Clock,
       gradient: 'from-amber-500 to-orange-500',
     },
     {
-      label: 'Approved on Map',
+      label: t('approvedOnMap'),
       value: stats.approvedRequests,
       icon: CheckCircle2,
       gradient: 'from-emerald-500 to-teal-600',
     },
     {
-      label: 'Rejected',
+      label: t('rejected'),
       value: stats.rejectedRequests,
       icon: XCircle,
       gradient: 'from-rose-500 to-pink-600',
     },
     {
-      label: 'Total Users',
+      label: t('totalUsers'),
       value: stats.totalUsers,
       icon: Users,
       gradient: 'from-sky-500 to-blue-600',
     },
     {
-      label: 'Confirmed Donations',
+      label: t('confirmedDonations'),
       value: formatUZS(stats.totalDonationsAmount, locale),
       icon: Wallet,
       gradient: 'from-violet-600 to-purple-700',
@@ -154,7 +155,7 @@ export function OverviewSection({ onNavigate }: { onNavigate: (tab: string) => v
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Monthly Requests Bar Chart */}
         <div className="lg:col-span-2 rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 p-6 shadow-sm">
-          <h3 className="font-bold text-base mb-4">Requests per Month (Last 6 Months)</h3>
+          <h3 className="font-bold text-base mb-4">{t('requestsPerMonth')}</h3>
           <div className="h-52 flex items-end justify-between gap-3 pt-4">
             {charts.byMonth.map((m) => {
               const heightPct = Math.max(8, Math.round((m.requests / maxMonthReq) * 100));
@@ -181,11 +182,19 @@ export function OverviewSection({ onNavigate }: { onNavigate: (tab: string) => v
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-bold text-base flex items-center gap-2">
               <CalendarIcon className="w-4 h-4 text-indigo-500" />
-              {today.toLocaleString('en-US', { month: 'long', year: 'numeric' })}
+              {today.toLocaleString(locale === 'ru' ? 'ru-RU' : locale === 'uz' ? 'uz-UZ' : 'en-US', {
+                month: 'long',
+                year: 'numeric',
+              })}
             </h3>
           </div>
           <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-slate-400 mb-2">
-            {['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((d) => (
+            {(locale === 'ru'
+              ? ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс']
+              : locale === 'uz'
+                ? ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya']
+                : ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
+            ).map((d) => (
               <div key={d}>{d}</div>
             ))}
           </div>
@@ -209,7 +218,7 @@ export function OverviewSection({ onNavigate }: { onNavigate: (tab: string) => v
       {/* Category & Region Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 p-6 shadow-sm space-y-3">
-          <h3 className="font-bold text-base">Requests by Category</h3>
+          <h3 className="font-bold text-base">{t('requestsByCategory')}</h3>
           <div className="space-y-2.5">
             {charts.byCategory.map((cat) => (
               <div key={cat.id} className="flex items-center justify-between text-sm">
@@ -226,7 +235,7 @@ export function OverviewSection({ onNavigate }: { onNavigate: (tab: string) => v
         </div>
 
         <div className="rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 p-6 shadow-sm space-y-3">
-          <h3 className="font-bold text-base">Top Regions</h3>
+          <h3 className="font-bold text-base">{t('topRegions')}</h3>
           <div className="space-y-2.5">
             {charts.byRegion.map((reg) => (
               <div key={reg.region} className="space-y-1">
@@ -250,17 +259,17 @@ export function OverviewSection({ onNavigate }: { onNavigate: (tab: string) => v
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 p-6 shadow-sm space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="font-bold text-base">Latest Pending Requests</h3>
+            <h3 className="font-bold text-base">{t('latestPending')}</h3>
             <button
               type="button"
               onClick={() => onNavigate('requests')}
               className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
             >
-              View all →
+              {t('viewAll')}
             </button>
           </div>
           {latestPending.length === 0 ? (
-            <p className="text-sm text-slate-400">No pending requests 🎉</p>
+            <p className="text-sm text-slate-400">{t('noPending')}</p>
           ) : (
             <div className="divide-y divide-slate-100 dark:divide-zinc-800">
               {latestPending.map((req) => (
@@ -281,10 +290,10 @@ export function OverviewSection({ onNavigate }: { onNavigate: (tab: string) => v
         <div className="rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 p-6 shadow-sm space-y-3">
           <h3 className="font-bold text-base flex items-center gap-2">
             <Activity className="w-4 h-4 text-indigo-500" />
-            Recent Admin Activity
+            {t('recentActivity')}
           </h3>
           {recentActivity.length === 0 ? (
-            <p className="text-sm text-slate-400">No recent activity</p>
+            <p className="text-sm text-slate-400">{t('noActivity')}</p>
           ) : (
             <div className="divide-y divide-slate-100 dark:divide-zinc-800">
               {recentActivity.slice(0, 6).map((log) => (

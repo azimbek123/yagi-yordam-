@@ -139,7 +139,30 @@
     "donations": "Donations",
     "settings": "Settings",
     "auditLogs": "Audit Log",
-    "broadcast": "Broadcast"
+    "broadcast": "Broadcast",
+    "backToMap": "Back to Public Map",
+    "adminSuite": "Admin Suite",
+    "totalRequests": "Total Requests",
+    "pendingReview": "Pending Review",
+    "approvedOnMap": "Approved on Map",
+    "rejected": "Rejected",
+    "totalUsers": "Total Users",
+    "confirmedDonations": "Confirmed Donations",
+    "requestsPerMonth": "Requests per Month (Last 6 Months)",
+    "requestsByCategory": "Requests by Category",
+    "topRegions": "Top Regions",
+    "latestPending": "Latest Pending Requests",
+    "viewAll": "View all →",
+    "noPending": "No pending requests 🎉",
+    "recentActivity": "Recent Admin Activity",
+    "noActivity": "No recent activity",
+    "completed": "Completed",
+    "all": "All",
+    "pending": "Pending",
+    "approved": "Approved",
+    "confirm": "Confirm",
+    "reject": "Reject",
+    "exportCsv": "Export CSV"
   }
 }
 

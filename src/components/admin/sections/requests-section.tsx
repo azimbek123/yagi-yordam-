@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
   Search,
   Check,
@@ -20,6 +20,7 @@ import type { HelpRequest, Language } from '@/types/database';
 
 export function RequestsSection() {
   const locale = useLocale() as Language;
+  const t = useTranslations('admin');
   const [requests, setRequests] = useState<HelpRequest[]>([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState<string>('all');
@@ -49,7 +50,7 @@ export function RequestsSection() {
   useEffect(() => {
     let active = true;
     const params = new URLSearchParams();
-    if (statusFilter !== 'all') params.set('status', statusFilter);
+    if (statusFilter !== 'all' && statusFilter !== 'completed') params.set('status', statusFilter);
     if (search.trim()) params.set('search', search.trim());
     fetch(`/api/admin/requests?${params.toString()}`)
       .then((res) => res.json())
@@ -103,8 +104,12 @@ export function RequestsSection() {
     );
   };
 
-  const paginated = requests.slice((page - 1) * pageSize, page * pageSize);
-  const totalPages = Math.max(1, Math.ceil(requests.length / pageSize));
+  const visibleRequests =
+    statusFilter === 'completed'
+      ? requests.filter((r) => r.amount_collected >= r.amount_needed)
+      : requests;
+  const paginated = visibleRequests.slice((page - 1) * pageSize, page * pageSize);
+  const totalPages = Math.max(1, Math.ceil(visibleRequests.length / pageSize));
 
   return (
     <div className="space-y-4">
@@ -122,18 +127,18 @@ export function RequestsSection() {
             />
           </div>
 
-          {(['all', 'pending', 'approved', 'rejected'] as const).map((st) => (
+          {(['all', 'pending', 'approved', 'completed', 'rejected'] as const).map((st) => (
             <button
               key={st}
               type="button"
               onClick={() => setStatusFilter(st)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold capitalize cursor-pointer ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer ${
                 statusFilter === st
                   ? 'bg-indigo-600 text-white'
                   : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300'
               }`}
             >
-              {st}
+              {t(st)}
             </button>
           ))}
         </div>

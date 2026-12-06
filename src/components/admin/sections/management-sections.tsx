@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import {
   Plus,
   Trash2,
@@ -453,6 +454,7 @@ export function AdminsSection({ currentRole }: { currentRole: string }) {
  * 7. DONATIONS & CSV EXPORT
  * ============================================================================ */
 export function DonationsSection() {
+  const t = useTranslations('admin');
   const [donations, setDonations] = useState<Donation[]>([]);
 
   const load = async () => {
@@ -509,13 +511,15 @@ export function DonationsSection() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between bg-white dark:bg-zinc-900 p-4 rounded-3xl border border-slate-200/80 dark:border-zinc-800">
-        <h3 className="font-bold text-base">Reported Donations ({donations.length})</h3>
+        <h3 className="font-bold text-base">
+          {t('donations')} ({donations.length})
+        </h3>
         <button
           type="button"
           onClick={exportCSV}
           className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
         >
-          <Download className="w-4 h-4" /> Export CSV
+          <Download className="w-4 h-4" /> {t('exportCsv')}
         </button>
       </div>
 

@@ -105,7 +105,7 @@ export function AdminShell({ user }: { user: Profile }) {
             <div>
               <div className="font-extrabold text-sm tracking-tight">Yordam</div>
               <div className="text-[10px] font-semibold uppercase tracking-wider text-indigo-500">
-                Admin Suite
+                {t('adminSuite')}
               </div>
             </div>
           </div>
@@ -149,7 +149,7 @@ export function AdminShell({ user }: { user: Profile }) {
             className="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-zinc-800 text-xs font-bold hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to Public Map
+            {t('backToMap')}
           </Link>
         </div>
       </aside>

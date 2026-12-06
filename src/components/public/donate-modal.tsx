@@ -11,10 +11,9 @@ import type { HelpRequest, Language } from '@/types/database';
 interface DonateModalProps {
   request: HelpRequest | null;
   onClose: () => void;
-  onSuccess?: (requestId: string, amount: number) => void;
 }
 
-export function DonateModal({ request, onClose, onSuccess }: DonateModalProps) {
+export function DonateModal({ request, onClose }: DonateModalProps) {
   const t = useTranslations('donate');
   const tc = useTranslations('common');
   const locale = useLocale() as Language;
@@ -80,7 +79,6 @@ export function DonateModal({ request, onClose, onSuccess }: DonateModalProps) {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed');
       toast.success(t('success'));
-      onSuccess?.(request.id, numericAmount);
       onClose();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Error');

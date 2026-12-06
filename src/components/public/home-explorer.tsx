@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { useSearchParams, useRouter } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useTranslations, useLocale } from 'next-intl';
 import {
   Search,
@@ -48,18 +48,7 @@ export function HomeExplorer({ initialRequests, categories, settings }: HomeExpl
   const tc = useTranslations('common');
   const locale = useLocale() as Language;
   const searchParams = useSearchParams();
-  const router = useRouter();
-  const [addedDonations, setAddedDonations] = useState<Record<string, number>>({});
-
-  const requestsWithLiveDonations = useMemo(
-    () =>
-      initialRequests.map((r) =>
-        addedDonations[r.id]
-          ? { ...r, amount_collected: r.amount_collected + addedDonations[r.id] }
-          : r
-      ),
-    [initialRequests, addedDonations]
-  );
+  const [fundingTab, setFundingTab] = useState<'active' | 'completed'>('active');
 
   const [viewMode, setViewMode] = useState<'map' | 'list'>('map');
   const [search, setSearch] = useState('');
@@ -76,15 +65,10 @@ export function HomeExplorer({ initialRequests, categories, settings }: HomeExpl
   const urlReqId = searchParams.get('request');
   const urlRequest = useMemo(() => {
     if (!urlReqId || urlReqId === dismissedUrlReq) return null;
-    return requestsWithLiveDonations.find((r) => r.id === urlReqId) ?? null;
-  }, [urlReqId, dismissedUrlReq, requestsWithLiveDonations]);
+    return initialRequests.find((r) => r.id === urlReqId) ?? null;
+  }, [urlReqId, dismissedUrlReq, initialRequests]);
 
-  const selectedRequest = useMemo(() => {
-    const base = manualSelected ?? urlRequest;
-    if (!base) return null;
-    const extra = addedDonations[base.id] || 0;
-    return extra ? { ...base, amount_collected: base.amount_collected + extra } : base;
-  }, [manualSelected, urlRequest, addedDonations]);
+  const selectedRequest = manualSelected ?? urlRequest;
 
   const handleNearMe = () => {
     if (!navigator.geolocation) {
@@ -102,9 +86,17 @@ export function HomeExplorer({ initialRequests, categories, settings }: HomeExpl
     );
   };
 
+  const completedCount = useMemo(
+    () => initialRequests.filter((r) => r.amount_collected >= r.amount_needed).length,
+    [initialRequests]
+  );
+
   const filteredRequests = useMemo(() => {
     const q = search.trim().toLowerCase();
-    let list = requestsWithLiveDonations.filter((r) => {
+    let list = initialRequests.filter((r) => {
+      const isCompleted = r.amount_collected >= r.amount_needed;
+      if (fundingTab === 'active' && isCompleted) return false;
+      if (fundingTab === 'completed' && !isCompleted) return false;
       if (selectedCategory !== 'all' && r.category_id !== selectedCategory) return false;
       if (selectedRegion !== 'all' && r.region !== selectedRegion) return false;
       if (selectedUrgency !== 'all' && r.urgency !== selectedUrgency) return false;
@@ -124,7 +116,7 @@ export function HomeExplorer({ initialRequests, categories, settings }: HomeExpl
     }
 
     return list;
-  }, [initialRequests, search, selectedCategory, selectedRegion, selectedUrgency, userLocation]);
+  }, [initialRequests, fundingTab, search, selectedCategory, selectedRegion, selectedUrgency, userLocation]);
 
   const announcementText =
     locale === 'ru'
@@ -183,6 +175,32 @@ export function HomeExplorer({ initialRequests, categories, settings }: HomeExpl
             <Filter className="w-4 h-4" />
             <span className="hidden sm:inline">Filter</span>
           </button>
+
+          {/* Active / Completed Tabs */}
+          <div className="inline-flex rounded-xl bg-slate-100 dark:bg-zinc-900 p-0.5 border border-slate-200/80 dark:border-zinc-800">
+            <button
+              type="button"
+              onClick={() => setFundingTab('active')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
+                fundingTab === 'active'
+                  ? 'bg-white dark:bg-zinc-800 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                  : 'text-slate-600 dark:text-zinc-400'
+              }`}
+            >
+              {locale === 'ru' ? 'Активные' : locale === 'en' ? 'Active' : 'Faol'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setFundingTab('completed')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
+                fundingTab === 'completed'
+                  ? 'bg-white dark:bg-zinc-800 text-emerald-600 dark:text-emerald-400 shadow-sm'
+                  : 'text-slate-600 dark:text-zinc-400'
+              }`}
+            >
+              {locale === 'ru' ? 'Собранные' : locale === 'en' ? 'Completed' : "To'ldirilganlar"} ({completedCount})
+            </button>
+          </div>
 
           {/* Map / List View Toggle */}
           <div className="inline-flex rounded-xl bg-slate-100 dark:bg-zinc-900 p-0.5 border border-slate-200/80 dark:border-zinc-800">
@@ -390,14 +408,7 @@ export function HomeExplorer({ initialRequests, categories, settings }: HomeExpl
       />
 
       {/* Donation Modal */}
-      <DonateModal
-        request={donateRequest}
-        onClose={() => setDonateRequest(null)}
-        onSuccess={(reqId, amt) => {
-          setAddedDonations((prev) => ({ ...prev, [reqId]: (prev[reqId] || 0) + amt }));
-          router.refresh();
-        }}
-      />
+      <DonateModal request={donateRequest} onClose={() => setDonateRequest(null)} />
     </div>
   );
 }

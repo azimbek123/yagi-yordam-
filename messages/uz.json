@@ -139,7 +139,30 @@
     "donations": "Ehsonlar",
     "settings": "Sozlamalar",
     "auditLogs": "Harakatlar tarixi",
-    "broadcast": "Xabar tarqatish"
+    "broadcast": "Xabar tarqatish",
+    "backToMap": "Xaritaga qaytish",
+    "adminSuite": "Admin Boshqaruvi",
+    "totalRequests": "Jami murojaatlar",
+    "pendingReview": "Tekshiruvda",
+    "approvedOnMap": "Xaritada faol",
+    "rejected": "Rad etilgan",
+    "totalUsers": "Foydalanuvchilar",
+    "confirmedDonations": "Tasdiqlangan ehsonlar",
+    "requestsPerMonth": "Oylik murojaatlar (oxirgi 6 oy)",
+    "requestsByCategory": "Toifalar bo'yicha",
+    "topRegions": "Hududlar bo'yicha",
+    "latestPending": "Oxirgi kutilayotgan murojaatlar",
+    "viewAll": "Barchasi →",
+    "noPending": "Kutilayotgan murojaatlar yo'q 🎉",
+    "recentActivity": "Oxirgi admin harakatlari",
+    "noActivity": "Hali harakatlar yo'q",
+    "completed": "To'ldirilganlar",
+    "all": "Barchasi",
+    "pending": "Kutilmoqda",
+    "approved": "Tasdiqlangan",
+    "confirm": "Tasdiqlash",
+    "reject": "Rad etish",
+    "exportCsv": "CSV yuklab olish"
   }
 }
 

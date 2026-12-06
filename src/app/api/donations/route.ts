@@ -43,8 +43,7 @@ export async function POST(req: NextRequest) {
         amount: parsed.data.amount,
         receipt_url: parsed.data.receipt_url || null,
         note: parsed.data.note ? sanitizeText(parsed.data.note) : null,
-        status: 'confirmed',
-        confirmed_at: new Date().toISOString(),
+        status: 'pending',
       })
       .select('*')
       .single();

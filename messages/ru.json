@@ -139,7 +139,30 @@
     "donations": "Пожертвования",
     "settings": "Настройки",
     "auditLogs": "Журнал действий",
-    "broadcast": "Рассылка"
+    "broadcast": "Рассылка",
+    "backToMap": "Вернуться на карту",
+    "adminSuite": "Панель админа",
+    "totalRequests": "Всего заявок",
+    "pendingReview": "На проверке",
+    "approvedOnMap": "Активно на карте",
+    "rejected": "Отклонённые",
+    "totalUsers": "Пользователи",
+    "confirmedDonations": "Подтверждённые сборы",
+    "requestsPerMonth": "Заявки по месяцам (6 мес.)",
+    "requestsByCategory": "По категориям",
+    "topRegions": "По регионам",
+    "latestPending": "Последние заявки на проверке",
+    "viewAll": "Все →",
+    "noPending": "Нет заявок на проверке 🎉",
+    "recentActivity": "Последние действия",
+    "noActivity": "Пока нет действий",
+    "completed": "Собранные",
+    "all": "Все",
+    "pending": "Ожидает",
+    "approved": "Одобрено",
+    "confirm": "Подтвердить",
+    "reject": "Отклонить",
+    "exportCsv": "Скачать CSV"
   }
 }
 
