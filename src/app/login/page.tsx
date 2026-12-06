@@ -22,10 +22,11 @@ export default function LoginPage() {
   const widgetContainerRef = useRef<HTMLDivElement>(null);
 
   const botUsername = process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME || 'yagi_yordam_bot';
+  const showWidget = process.env.NEXT_PUBLIC_ENABLE_TELEGRAM_WIDGET === 'true';
 
-  // Load Telegram Login Widget dynamically if botUsername is set
+  // Load Telegram Login Widget dynamically only if explicitly enabled
   useEffect(() => {
-    if (!widgetContainerRef.current || !botUsername) return;
+    if (!showWidget || !widgetContainerRef.current || !botUsername) return;
 
     window.onTelegramAuth = async (tgUser: Record<string, unknown>) => {
       try {
@@ -56,7 +57,7 @@ export default function LoginPage() {
 
     widgetContainerRef.current.innerHTML = '';
     widgetContainerRef.current.appendChild(script);
-  }, [botUsername, router]);
+  }, [showWidget, botUsername, router]);
 
   const handleVerifyCode = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -136,14 +137,18 @@ export default function LoginPage() {
           </div>
         </form>
 
-        {/* Telegram Login Widget */}
+        {/* Contact / Optional Widget */}
         <div className="pt-2 border-t border-slate-200 dark:border-zinc-800 text-center space-y-3">
-          <div className="text-xs font-medium text-slate-400 flex items-center justify-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            {t('orWidget')}
-          </div>
-          <div ref={widgetContainerRef} className="flex justify-center min-h-[40px]" />
-          <div className="pt-2 text-xs text-slate-500 dark:text-zinc-400 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          {showWidget && (
+            <>
+              <div className="text-xs font-medium text-slate-400 flex items-center justify-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                {t('orWidget')}
+              </div>
+              <div ref={widgetContainerRef} className="flex justify-center min-h-[40px]" />
+            </>
+          )}
+          <div className="pt-1 text-xs text-slate-500 dark:text-zinc-400 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
             <a href="mailto:ishazimbek@gmail.com" className="hover:text-indigo-500">ishazimbek@gmail.com</a>
             <span>•</span>
             <a href="tel:+998981234567" className="hover:text-indigo-500">+998 98 123 45 67</a>

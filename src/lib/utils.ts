@@ -39,8 +39,8 @@ export function getCategoryName(category: Category | undefined, locale: Language
 }
 
 export function calculateProgress(collected: number, needed: number): number {
-  if (needed <= 0) return 0;
-  return Math.min(100, Math.round((collected / needed) * 100));
+  if (needed <= 0 || collected <= 0) return 0;
+  return Math.max(1, Math.min(100, Math.round((collected / needed) * 100)));
 }
 
 export function haversineDistanceKm(lat1: number, lng1: number, lat2: number, lng2: number): number {

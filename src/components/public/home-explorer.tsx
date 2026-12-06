@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams, useRouter } from 'next/navigation';
 import { useTranslations, useLocale } from 'next-intl';
 import {
   Search,
@@ -48,6 +48,18 @@ export function HomeExplorer({ initialRequests, categories, settings }: HomeExpl
   const tc = useTranslations('common');
   const locale = useLocale() as Language;
   const searchParams = useSearchParams();
+  const router = useRouter();
+  const [addedDonations, setAddedDonations] = useState<Record<string, number>>({});
+
+  const requestsWithLiveDonations = useMemo(
+    () =>
+      initialRequests.map((r) =>
+        addedDonations[r.id]
+          ? { ...r, amount_collected: r.amount_collected + addedDonations[r.id] }
+          : r
+      ),
+    [initialRequests, addedDonations]
+  );
 
   const [viewMode, setViewMode] = useState<'map' | 'list'>('map');
   const [search, setSearch] = useState('');
@@ -64,10 +76,15 @@ export function HomeExplorer({ initialRequests, categories, settings }: HomeExpl
   const urlReqId = searchParams.get('request');
   const urlRequest = useMemo(() => {
     if (!urlReqId || urlReqId === dismissedUrlReq) return null;
-    return initialRequests.find((r) => r.id === urlReqId) ?? null;
-  }, [urlReqId, dismissedUrlReq, initialRequests]);
+    return requestsWithLiveDonations.find((r) => r.id === urlReqId) ?? null;
+  }, [urlReqId, dismissedUrlReq, requestsWithLiveDonations]);
 
-  const selectedRequest = manualSelected ?? urlRequest;
+  const selectedRequest = useMemo(() => {
+    const base = manualSelected ?? urlRequest;
+    if (!base) return null;
+    const extra = addedDonations[base.id] || 0;
+    return extra ? { ...base, amount_collected: base.amount_collected + extra } : base;
+  }, [manualSelected, urlRequest, addedDonations]);
 
   const handleNearMe = () => {
     if (!navigator.geolocation) {
@@ -87,7 +104,7 @@ export function HomeExplorer({ initialRequests, categories, settings }: HomeExpl
 
   const filteredRequests = useMemo(() => {
     const q = search.trim().toLowerCase();
-    let list = initialRequests.filter((r) => {
+    let list = requestsWithLiveDonations.filter((r) => {
       if (selectedCategory !== 'all' && r.category_id !== selectedCategory) return false;
       if (selectedRegion !== 'all' && r.region !== selectedRegion) return false;
       if (selectedUrgency !== 'all' && r.urgency !== selectedUrgency) return false;
@@ -373,7 +390,14 @@ export function HomeExplorer({ initialRequests, categories, settings }: HomeExpl
       />
 
       {/* Donation Modal */}
-      <DonateModal request={donateRequest} onClose={() => setDonateRequest(null)} />
+      <DonateModal
+        request={donateRequest}
+        onClose={() => setDonateRequest(null)}
+        onSuccess={(reqId, amt) => {
+          setAddedDonations((prev) => ({ ...prev, [reqId]: (prev[reqId] || 0) + amt }));
+          router.refresh();
+        }}
+      />
     </div>
   );
 }
