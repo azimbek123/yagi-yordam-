@@ -16,8 +16,28 @@ export interface Profile {
   language: Language;
   theme: ThemeMode;
   is_blocked: boolean;
+  lat?: number | null;
+  lng?: number | null;
+  region?: string | null;
+  notify_nearby?: boolean;
   created_at: string;
   updated_at: string;
+}
+
+export interface CityCallout {
+  id: string;
+  user_id: string;
+  title: string;
+  reason: string;
+  region: string;
+  address: string;
+  lat: number;
+  lng: number;
+  event_date: string;
+  event_time: string;
+  participants_count: number;
+  created_at: string;
+  creator?: Pick<Profile, 'id' | 'name' | 'username'>;
 }
 
 export interface Category {

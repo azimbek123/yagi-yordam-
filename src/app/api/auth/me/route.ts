@@ -23,6 +23,10 @@ export async function PATCH(req: NextRequest) {
     if (parsed.data.phone) updates.phone = parsed.data.phone;
     if (parsed.data.language) updates.language = parsed.data.language;
     if (parsed.data.theme) updates.theme = parsed.data.theme;
+    if (parsed.data.lat !== undefined) updates.lat = parsed.data.lat;
+    if (parsed.data.lng !== undefined) updates.lng = parsed.data.lng;
+    if (parsed.data.region !== undefined) updates.region = parsed.data.region;
+    if (parsed.data.notify_nearby !== undefined) updates.notify_nearby = parsed.data.notify_nearby;
 
     if (Object.keys(updates).length === 0) {
       return NextResponse.json({ user });

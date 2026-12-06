@@ -57,6 +57,10 @@ export const updateProfileSchema = z.object({
   phone: z.string().regex(/^\+?[0-9\s-]{9,18}$/).optional(),
   language: z.enum(['uz', 'ru', 'en']).optional(),
   theme: z.enum(['light', 'dark', 'system']).optional(),
+  lat: z.number().min(36).max(46).optional().nullable(),
+  lng: z.number().min(55).max(74).optional().nullable(),
+  region: z.string().max(80).optional().nullable(),
+  notify_nearby: z.boolean().optional(),
 });
 
 export const siteSettingsSchema = z.object({

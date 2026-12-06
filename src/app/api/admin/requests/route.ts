@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminSupabase } from '@/lib/supabase/admin';
 import { requireAdmin, logAdminAction } from '@/lib/auth';
-import { sendTelegramNotification } from '@/lib/telegram';
+import { sendTelegramNotification, notifyNearbyUsers } from '@/lib/telegram';
 
 export async function GET(req: NextRequest) {
   try {
@@ -81,7 +81,7 @@ export async function PATCH(req: NextRequest) {
       .from('requests')
       .update(updates)
       .in('id', ids)
-      .select('id, title, user_id, status, rejection_reason');
+      .select('id, title, user_id, status, rejection_reason, region, lat, lng');
 
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
@@ -107,6 +107,20 @@ export async function PATCH(req: NextRequest) {
             title: action === 'approve' ? 'Request Approved' : 'Request Rejected',
             message: msg.replace(/<[^>]+>/g, ''),
             metadata: { request_id: r.id },
+          });
+        }
+
+        if (action === 'approve' && typeof r.lat === 'number' && typeof r.lng === 'number') {
+          await notifyNearbyUsers({
+            lat: r.lat,
+            lng: r.lng,
+            region: r.region,
+            excludeUserId: r.user_id,
+            message:
+              `🆘 <b>Yaqin atrofda yangi yordam so‘rovi!</b>\n\n` +
+              `📌 <b>${r.title}</b>\n` +
+              `📍 Hudud: ${r.region}\n\n` +
+              `Yordam berish uchun Yordam xaritasini oching.`,
           });
         }
       }

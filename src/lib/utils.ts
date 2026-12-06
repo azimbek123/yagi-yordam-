@@ -56,3 +56,86 @@ export function haversineDistanceKm(lat1: number, lng1: number, lat2: number, ln
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
+export interface KindnessRankInfo {
+  key: string;
+  emoji: string;
+  title_uz: string;
+  title_ru: string;
+  title_en: string;
+  minDeeds: number;
+  nextDeeds: number | null;
+  color: string;
+}
+
+export const KINDNESS_RANKS: KindnessRankInfo[] = [
+  {
+    key: 'newcomer',
+    emoji: '🤍',
+    title_uz: 'Yangi qatnashchi',
+    title_ru: 'Новичок добра',
+    title_en: 'Kindness Newcomer',
+    minDeeds: 0,
+    nextDeeds: 1,
+    color: 'from-slate-500 to-slate-600',
+  },
+  {
+    key: 'growing',
+    emoji: '🌱',
+    title_uz: "Yaxshi bo'layotgan odam",
+    title_ru: 'Начинающий добродетель',
+    title_en: 'Growing Good Person',
+    minDeeds: 1,
+    nextDeeds: 10,
+    color: 'from-emerald-500 to-teal-600',
+  },
+  {
+    key: 'good',
+    emoji: '🌟',
+    title_uz: 'Yaxshi inson',
+    title_ru: 'Хороший человек',
+    title_en: 'Good Person',
+    minDeeds: 10,
+    nextDeeds: 30,
+    color: 'from-sky-500 to-indigo-600',
+  },
+  {
+    key: 'very_good',
+    emoji: '💎',
+    title_uz: 'Juda yaxshi odam',
+    title_ru: 'Очень хороший человек',
+    title_en: 'Very Good Person',
+    minDeeds: 30,
+    nextDeeds: 50,
+    color: 'from-violet-500 to-purple-700',
+  },
+  {
+    key: 'hero',
+    emoji: '👑',
+    title_uz: 'Xalq qahramoni',
+    title_ru: 'Народный герой',
+    title_en: "People's Hero",
+    minDeeds: 50,
+    nextDeeds: 100,
+    color: 'from-amber-500 to-orange-600',
+  },
+  {
+    key: 'legend',
+    emoji: '🏆',
+    title_uz: 'Yaxshilik afsonasi',
+    title_ru: 'Легенда добра',
+    title_en: 'Legend of Kindness',
+    minDeeds: 100,
+    nextDeeds: null,
+    color: 'from-rose-500 to-pink-600',
+  },
+];
+
+export function getKindnessRank(deedsCount: number): KindnessRankInfo {
+  for (let i = KINDNESS_RANKS.length - 1; i >= 0; i--) {
+    if (deedsCount >= KINDNESS_RANKS[i].minDeeds) {
+      return KINDNESS_RANKS[i];
+    }
+  }
+  return KINDNESS_RANKS[0];
+}
+

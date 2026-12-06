@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import { Bot, InlineKeyboard, Keyboard } from 'grammy';
 import { createAdminSupabase } from '@/lib/supabase/admin';
 import { upsertTelegramUser } from '@/lib/auth';
+import { haversineDistanceKm } from '@/lib/utils';
 
 let botInstance: Bot | null = null;
 
@@ -211,5 +212,44 @@ export async function broadcastTelegramMessage(
   }
 
   return { sent, failed };
+}
+
+export async function notifyNearbyUsers(params: {
+  lat: number;
+  lng: number;
+  region: string;
+  excludeUserId?: string;
+  message: string;
+}): Promise<number> {
+  try {
+    const supabase = createAdminSupabase();
+    const { data: users, error } = await supabase
+      .from('profiles')
+      .select('id, telegram_id, lat, lng, region, notify_nearby')
+      .eq('is_blocked', false);
+
+    if (error || !users) return 0;
+
+    let notified = 0;
+    for (const u of users) {
+      if (params.excludeUserId && u.id === params.excludeUserId) continue;
+      if (u.notify_nearby === false) continue;
+
+      const sameRegion =
+        u.region && params.region && u.region.toLowerCase() === params.region.toLowerCase();
+      const nearCoords =
+        typeof u.lat === 'number' &&
+        typeof u.lng === 'number' &&
+        haversineDistanceKm(u.lat, u.lng, params.lat, params.lng) <= 35;
+
+      if (sameRegion || nearCoords) {
+        const ok = await sendTelegramNotification(u.telegram_id, params.message);
+        if (ok) notified++;
+      }
+    }
+    return notified;
+  } catch {
+    return 0;
+  }
 }
 

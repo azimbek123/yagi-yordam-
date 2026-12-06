@@ -13,6 +13,7 @@ import {
   MapPin,
   Megaphone,
   Filter,
+  Trophy,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { UZBEKISTAN_REGIONS } from '@/lib/constants';
@@ -26,6 +27,8 @@ import { CategoryIcon } from '@/components/ui/category-icon';
 import { OnboardingModal } from './onboarding-modal';
 import { RequestDetailSheet } from './request-detail-sheet';
 import { DonateModal } from './donate-modal';
+import { AiAssistantWidget } from './ai-assistant-widget';
+import { CalloutsModal, KindnessRankModal } from './community-modals';
 import type { Category, HelpRequest, Language, SiteSettings } from '@/types/database';
 
 const UzbekistanMap = dynamic(() => import('./uzbekistan-map'), {
@@ -61,6 +64,8 @@ export function HomeExplorer({ initialRequests, categories, settings }: HomeExpl
   const [manualSelected, setSelectedRequest] = useState<HelpRequest | null>(null);
   const [dismissedUrlReq, setDismissedUrlReq] = useState<string | null>(null);
   const [donateRequest, setDonateRequest] = useState<HelpRequest | null>(null);
+  const [calloutsOpen, setCalloutsOpen] = useState(false);
+  const [ranksOpen, setRanksOpen] = useState(false);
 
   const urlReqId = searchParams.get('request');
   const urlRequest = useMemo(() => {
@@ -77,8 +82,14 @@ export function HomeExplorer({ initialRequests, categories, settings }: HomeExpl
     }
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        setUserLocation([pos.coords.latitude, pos.coords.longitude]);
-        toast.success('📍 Location updated');
+        const coords: [number, number] = [pos.coords.latitude, pos.coords.longitude];
+        setUserLocation(coords);
+        fetch('/api/auth/me', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ lat: coords[0], lng: coords[1], notify_nearby: true }),
+        }).catch(() => {});
+        toast.success('📍 Joylashuv saqlandi — yaqin atrofdagi yordam xabarlari Telegramga keladi!');
       },
       () => {
         toast.error('Unable to access your location');
@@ -174,6 +185,25 @@ export function HomeExplorer({ initialRequests, categories, settings }: HomeExpl
           >
             <Filter className="w-4 h-4" />
             <span className="hidden sm:inline">Filter</span>
+          </button>
+
+          {/* City Callouts & Kindness Rank */}
+          <button
+            type="button"
+            onClick={() => setCalloutsOpen(true)}
+            className="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-900/60 text-xs font-semibold text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5 cursor-pointer"
+          >
+            <Megaphone className="w-4 h-4" />
+            <span className="hidden md:inline">Shaharga chaqirish</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setRanksOpen(true)}
+            className="px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-900/60 text-xs font-semibold text-amber-700 dark:text-amber-300 flex items-center gap-1.5 cursor-pointer"
+          >
+            <Trophy className="w-4 h-4" />
+            <span className="hidden md:inline">Unvonlar</span>
           </button>
 
           {/* Active / Completed Tabs */}
@@ -409,6 +439,13 @@ export function HomeExplorer({ initialRequests, categories, settings }: HomeExpl
 
       {/* Donation Modal */}
       <DonateModal request={donateRequest} onClose={() => setDonateRequest(null)} />
+
+      {/* City Callouts & Kindness Ranks */}
+      <CalloutsModal open={calloutsOpen} onClose={() => setCalloutsOpen(false)} />
+      <KindnessRankModal open={ranksOpen} onClose={() => setRanksOpen(false)} />
+
+      {/* Yordam AI Assistant */}
+      <AiAssistantWidget />
     </div>
   );
 }
